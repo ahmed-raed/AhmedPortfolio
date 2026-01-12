@@ -1,22 +1,26 @@
 $(document).ready(function() {
+    // Cache selectors for performance
+    var $navbar = $('.navbar');
+    var $scrollUpBtn = $('.scroll-up-btn');
+
     $(window).scroll(function() {
         if (this.scrollY > 20){
-            $('.navbar').addClass("sticky");
+            $navbar.addClass("sticky");
         }
         else {
-            $('.navbar').removeClass("sticky");
+            $navbar.removeClass("sticky");
         }
 
         if (this.scrollY > 500){
-            $('.scroll-up-btn').addClass("show");
+            $scrollUpBtn.addClass("show");
         }
         else {
-            $('.scroll-up-btn').removeClass("show");
+            $scrollUpBtn.removeClass("show");
         }
 
     });
 
-    $('.scroll-up-btn').click(function(){
+    $scrollUpBtn.click(function(){
         $('html').animate({scrollTop:0})
 
     })
@@ -47,5 +51,3 @@ $(document).ready(function() {
         });
 
 });
-
-
