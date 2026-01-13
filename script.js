@@ -1,39 +1,43 @@
 $(document).ready(function() {
+    // Bolt: Cache selectors to improve scroll performance
+    var navbar = $('.navbar');
+    var scrollUpBtn = $('.scroll-up-btn');
+
     $(window).scroll(function() {
         if (this.scrollY > 20){
-            $('.navbar').addClass("sticky");
+            navbar.addClass("sticky");
         }
         else {
-            $('.navbar').removeClass("sticky");
+            navbar.removeClass("sticky");
         }
 
         if (this.scrollY > 500){
-            $('.scroll-up-btn').addClass("show");
+            scrollUpBtn.addClass("show");
         }
         else {
-            $('.scroll-up-btn').removeClass("show");
+            scrollUpBtn.removeClass("show");
         }
 
     });
 
-    $('.scroll-up-btn').click(function(){
+    scrollUpBtn.click(function(){
         $('html').animate({scrollTop:0})
 
     })
 
         $('.menu-btn').click(function(){
-            $('.navbar .menu').toggleClass("active");
+            navbar.find('.menu').toggleClass("active");
             $('.menu-btn i').toggleClass("active");
         });
 
-        var typed=new Typed (".typing", {
+        var typed = new Typed(".typing", {
             strings: ["Developer", "Programmer", "Designer"],
             typeSpeed: 100,
             backSpeed: 60,
             loop: true
         });
 
-        var typed=new Typed (".typing-2", {
+        var typed2 = new Typed(".typing-2", {
             strings: ["Developer", "Programmer", "Designer"],
             typeSpeed: 100,
             backSpeed: 60,
@@ -47,5 +51,3 @@ $(document).ready(function() {
         });
 
 });
-
-
